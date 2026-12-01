@@ -1,21 +1,28 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../domain/entities/post.dart';
 
+part 'post_model.freezed.dart';
+part 'post_model.g.dart';
 
-class PostModel extends Post{
-  
-  // Forward the ID to Post; otherwise every model inherits a null ID.
-  new({super.id, required super.title, required super.body});
+@freezed
+abstract class PostModel extends Post with _$PostModel {
+  const PostModel._({super.id, required super.title, required super.body})
+    : super.new();
 
-  factory PostModel.fromJson(Map<String,dynamic> json){
-    final id = json['id'];
-    if (id is! int) {
-      throw const FormatException('A loaded post must have an integer id.');
-    }
-    return PostModel(id: id, title: json['title'], body: json['body']);
+  const factory PostModel({
+    @JsonKey(fromJson: _postIdFromJson) int? id,
+    required String title,
+    required String body,
+  }) = _PostModel;
+
+  factory PostModel.fromJson(Map<String, dynamic> json) =>
+      _$PostModelFromJson(json);
+}
+
+int? _postIdFromJson(Object? id) {
+  if (id is! int) {
+    throw const FormatException('A loaded post must have an integer id.');
   }
-  
-
-  Map<String, dynamic> toJson(){
-    return {'id': id, 'title': title, 'body': body};
-  }
+  return id;
 }
