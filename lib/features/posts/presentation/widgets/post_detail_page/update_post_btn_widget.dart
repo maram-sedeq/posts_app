@@ -1,3 +1,4 @@
+// Purpose: زر التعديل الذي يظهر في صفحة تفاصيل المنشور، عند الضغط عليه يتم الانتقال إلى صفحة تعديل المنشور مع تمرير بيانات المنشور المراد تعديله.
 import 'package:flutter/material.dart';
 
 import '../../../../../core/app_theme.dart';
@@ -14,7 +15,11 @@ class UpdatePostBtnWidget extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => PostAddUpdatePage(isUpdatePost: true, post: post),
+            builder: (_) => PostAddUpdatePage(
+              isUpdatePost: true,
+              post: post
+              //يرسل بيانات المنشور الذي نريد تعديله.
+              ), 
           ),
         );
       },

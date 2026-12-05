@@ -1,3 +1,4 @@
+// Purpose:مسؤوليته عرض زر الإرسال.
 import 'package:flutter/material.dart';
 
 import '../../../../../core/app_theme.dart';
@@ -20,5 +21,5 @@ class FormSubmitBtn extends StatelessWidget {
         style: TextStyle(color: secondaryColor),
       ),
     );
-  }
+  } 
 }

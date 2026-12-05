@@ -1,3 +1,4 @@
+// Purpose: صفحة إضافة منشور جديد أو تعديل منشور موجود
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,7 +30,7 @@ class PostAddUpdatePage extends ConsumerWidget {
             MaterialPageRoute(builder: (_) => const PostsPage()),
             (route) => false,
           );
-        },
+        }, 
         error: (error , _) {
           SnackbarMessage().showErrorSnackBar(
             message: postFailureMessage(error),

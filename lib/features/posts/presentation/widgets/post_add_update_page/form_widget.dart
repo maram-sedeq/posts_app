@@ -1,3 +1,5 @@
+// Purpose: يجهز الحقول بالقيم القديمة للمنشور الذي نريد تعديله، ويقوم بإرسال طلب التحديث عند الضغط على زر الحفظ. 
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,15 +68,20 @@ class _FormWidgetState extends ConsumerState<FormWidget> {
 
     final post = Post(
       id: widget.isUpdatePost ? widget.post!.id : null,
+      //Note: إذا كان المستخدم يقوم بتحديث منشور موجود، فإننا نحتفظ بالمعرف الأصلي للمنشور. 
+      //أما إذا كان المستخدم يقوم بإنشاء منشور جديد، فإننا نترك المعرف فارغًا (null) ليتم إنشاؤه تلقائيًا من قبل النظام.
       title: _textController.text,
       body: _bodyController.text,
     );
-
-    final actions = ref.read(postActionsProvider.notifier);
+    final actions = ref.read(postActionsProvider.notifier); 
+    //Note: هنا نستخدم ref.read للوصول إلى الـ Notifier الذي يحتوي على العمليات， 
+    //وليس لمراقبة حالة الواجهة.
     if (widget.isUpdatePost) {
+      //تحديد العملية
       actions.update(post);
     } else {
       actions.add(post);
     }
   }
 }
+ 

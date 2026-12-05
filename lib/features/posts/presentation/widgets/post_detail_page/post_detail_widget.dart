@@ -1,3 +1,4 @@
+// Purpose: يعرض تفاصيل المنشور الذي يختاره المستخدم
 import 'package:flutter/material.dart';
 
 import '../../../domain/entities/post.dart';
@@ -7,6 +8,8 @@ import 'update_post_btn_widget.dart';
 class PostDetailWidget extends StatelessWidget {
   const new({super.key, required this.post});
   final Post post;
+//Study: هذا الودجت يحتاج object Post 
+//لكي يعرض بياناته  
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -21,6 +24,8 @@ class PostDetailWidget extends StatelessWidget {
           Text(post.body, style: TextStyle(fontSize: 16)),
           Divider(height: 60),
           if (post.id != null)
+          //Note:لا يظهر زر التعديل والحذف إلا إذا كان للمنشور معرف لأن عملية التحديث والحذف تحتاج معرفة المنشور المستهدف.
+          // لا يمكننا إرسال طلب تحديث دون معرفة أي منشور نريد تحديثه.
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -33,3 +38,4 @@ class PostDetailWidget extends StatelessWidget {
     );
   }
 }
+ 
